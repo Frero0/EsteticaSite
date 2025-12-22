@@ -178,7 +178,7 @@ export function Header() {
           <button
             type="button"
             aria-label="Chiudi menu"
-            className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-40 bg-ink/50 backdrop-blur-sm md:hidden"
             onClick={() => setIsMenuOpen(false)}
           />
           <div className="fixed left-0 right-0 top-[64px] z-50 px-4 md:hidden">
