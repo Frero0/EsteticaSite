@@ -22,8 +22,8 @@ export function InstagramFeedEmbed() {
       <div className="relative h-[240px] max-h-[250px] overflow-hidden rounded-2xl bg-white/80 ring-1 ring-ink/5">
         {!hasError && (
           <iframe
-            title="Feed Instagram Flow Beauty Estetica"
-            src="https://www.instagram.com/flowbeautyestetica/embed/"
+            title="Feed Instagram Estetica Anita Santorsola"
+            src="https://www.instagram.com/anita_santorsola_pinerolo/embed/"
             loading="lazy"
             className={`h-full w-full border-0 transition-opacity duration-500 ${
               isLoaded ? "opacity-100" : "opacity-0"

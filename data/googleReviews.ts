@@ -1,4 +1,4 @@
-export const GOOGLE_REVIEWS_URL = "https://maps.google.com?q=Flow+Beauty+Estetica";
+export const GOOGLE_REVIEWS_URL = "https://share.google/wvcX91iDX4w3ZnSew";
 
 export type GoogleReview = {
   id: string;

@@ -6,9 +6,20 @@ import { useEffect, useMemo, useState } from "react";
 type HeroCarouselProps = {
   images: { src: string; alt: string }[];
   interval?: number;
+  containerClassName?: string;
+  sizes?: string;
+  showControls?: boolean;
+  showOverlay?: boolean;
 };
 
-export function HeroCarousel({ images, interval = 5000 }: HeroCarouselProps) {
+export function HeroCarousel({
+  images,
+  interval = 5000,
+  containerClassName,
+  sizes,
+  showControls = true,
+  showOverlay = true
+}: HeroCarouselProps) {
   const slides = useMemo(() => images.filter(Boolean), [images]);
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -43,9 +54,13 @@ export function HeroCarousel({ images, interval = 5000 }: HeroCarouselProps) {
 
   if (!slides.length) return null;
 
+  const containerClasses =
+    containerClassName ??
+    "relative h-[420px] overflow-hidden rounded-[40px] bg-nude-100 shadow-card ring-1 ring-ink/5 sm:h-[520px]";
+
   return (
     <div
-      className="relative h-[420px] overflow-hidden rounded-[40px] bg-nude-100 shadow-card ring-1 ring-ink/5 sm:h-[520px]"
+      className={containerClasses}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -65,42 +80,46 @@ export function HeroCarousel({ images, interval = 5000 }: HeroCarouselProps) {
             fill
             priority={slideIndex === 0}
             className="object-cover"
-            sizes="(min-width: 1024px) 600px, 100vw"
+            sizes={sizes ?? "(min-width: 1024px) 600px, 100vw"}
           />
         </div>
       ))}
-      <div className="pointer-events-none absolute inset-0 rounded-[36px] bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
-        <button
-          type="button"
-          aria-label="Slide precedente"
-          className="pointer-events-auto rounded-full border border-white/50 bg-white/20 p-2 text-white backdrop-blur hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
-          onClick={() => goTo(index - 1)}
-        >
-          ‹
-        </button>
-        <div className="flex items-center gap-2">
-          {slides.map((_, dotIndex) => (
-            <button
-              key={dotIndex}
-              type="button"
-              aria-label={`Vai alla slide ${dotIndex + 1}`}
-              className={`pointer-events-auto h-2 w-2 rounded-full transition ${
-                dotIndex === index ? "bg-white" : "bg-white/50"
-              }`}
-              onClick={() => goTo(dotIndex)}
-            />
-          ))}
+      {showOverlay && (
+        <div className="pointer-events-none absolute inset-0 rounded-[36px] bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+      )}
+      {showControls && (
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
+          <button
+            type="button"
+            aria-label="Slide precedente"
+            className="pointer-events-auto rounded-full border border-white/50 bg-white/20 p-2 text-white backdrop-blur hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+            onClick={() => goTo(index - 1)}
+          >
+            ‹
+          </button>
+          <div className="flex items-center gap-2">
+            {slides.map((_, dotIndex) => (
+              <button
+                key={dotIndex}
+                type="button"
+                aria-label={`Vai alla slide ${dotIndex + 1}`}
+                className={`pointer-events-auto h-2 w-2 rounded-full transition ${
+                  dotIndex === index ? "bg-white" : "bg-white/50"
+                }`}
+                onClick={() => goTo(dotIndex)}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="Slide successiva"
+            className="pointer-events-auto rounded-full border border-white/50 bg-white/20 p-2 text-white backdrop-blur hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+            onClick={() => goTo(index + 1)}
+          >
+            ›
+          </button>
         </div>
-        <button
-          type="button"
-          aria-label="Slide successiva"
-          className="pointer-events-auto rounded-full border border-white/50 bg-white/20 p-2 text-white backdrop-blur hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
-          onClick={() => goTo(index + 1)}
-        >
-          ›
-        </button>
-      </div>
+      )}
     </div>
   );
 }

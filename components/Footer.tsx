@@ -10,7 +10,8 @@ const treatmentLinks = [
   { label: "Piedi", href: "#piedi" },
   { label: "Ciglia & sopracciglia", href: "#ciglia" },
   { label: "Epilazione", href: "#epilazione" },
-  { label: "Trucco permanente", href: "#trucco-permanente" }
+  { label: "Trucco permanente", href: "#trucco-permanente" },
+  { label: "Laser", href: "#laser" }
 ];
 
 export function Footer() {
@@ -33,27 +34,28 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-4">
               <div className="rounded-2xl bg-nude-100 p-2.5 ring-1 ring-ink/5">
                 <Image
-                  src="/logo-flow.png"
-                  alt="Flow Beauty Estetica logo"
+                  src="/logo.jpg"
+                  alt="Estetica Anita Santorsola logo"
                   width={56}
                   height={56}
                   priority
+                  className="object-cover"
                 />
               </div>
               <div>
-                <p className="font-display text-lg text-ink">Flow Beauty Estetica</p>
-                <p className="text-xs uppercase tracking-[0.12em] text-ink/60">Estetica &amp; benessere</p>
+                <p className="font-display text-lg text-ink">Estetica Anita Santorsola</p>
+                <p className="text-xs uppercase tracking-[0.12em] text-ink/60">Centro estetico a Pinerolo</p>
               </div>
             </div>
             <p className="mt-4 text-xs text-ink/60">
-              Lusso quotidiano e rituali personalizzati, nel cuore di Pinerolo. Prenditi un momento per te.
+              Un centro accogliente e rilassante, specializzato in laser ed estetica avanzata. Benessere su misura.
             </p>
             <div className="mt-5 flex gap-2">
               <a
-                href="https://www.instagram.com/flowbeautyestetica/"
+                href="https://www.instagram.com/anita_santorsola_pinerolo/"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Flow Beauty Estetica su Instagram"
+                aria-label="Estetica Anita Santorsola su Instagram"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink hover:border-ink/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/30"
               >
                 <span aria-hidden="true">
@@ -69,10 +71,10 @@ export function Footer() {
                 </span>
               </a>
               <a
-                href="https://www.facebook.com/flowbeautyestetica/"
+                href="https://www.facebook.com/beautyenailspoint/?locale=it_IT"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Flow Beauty Estetica su Facebook"
+                aria-label="Estetica Anita Santorsola su Facebook"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink hover:border-ink/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/30"
               >
                 <span aria-hidden="true">
@@ -106,7 +108,7 @@ export function Footer() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Newsletter</p>
             <h3 className="mt-2 font-display text-xl text-ink">Novità, rituali e inviti privati</h3>
             <p className="mt-2 text-xs text-ink/60">
-              Ricevi aggiornamenti selezionati, aperture extra e consigli firmati Flow Beauty.
+              Ricevi aggiornamenti selezionati, aperture extra e consigli dal centro.
             </p>
             <form className="mt-4 flex flex-col gap-3" onSubmit={handleSubmit}>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -186,14 +188,14 @@ export function Footer() {
                 <p className="font-display text-xl text-ink">Momenti dal centro</p>
               </div>
               <span className="text-[10px] uppercase tracking-[0.3em] text-ink/50">
-                @flowbeautyestetica
+                @anita_santorsola_pinerolo
               </span>
             </div>
             <div className="mt-3 flex-1">
               <InstagramFeedEmbed />
             </div>
             <a
-              href="https://www.instagram.com/flowbeautyestetica/"
+              href="https://www.instagram.com/anita_santorsola_pinerolo/"
               target="_blank"
               rel="noreferrer"
               className="mt-3 inline-flex w-full items-center justify-center rounded-full border border-ink/20 px-4 py-2.5 text-sm font-semibold text-ink hover:border-ink/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/30"
@@ -203,7 +205,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 border-t border-ink/10 pt-5 text-xs text-ink/60 md:flex md:items-center md:justify-between">
-          <p>&copy; {new Date().getFullYear()} Flow Beauty Estetica. Tutti i diritti riservati.</p>
+          <p>&copy; {new Date().getFullYear()} Estetica Anita Santorsola. Tutti i diritti riservati.</p>
           <div className="mt-2 flex gap-4 md:mt-0">
             <a href="#" className="hover:text-ink">
               Privacy

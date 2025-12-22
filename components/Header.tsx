@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { siteInfo } from "@/data/site";
 
@@ -51,10 +52,10 @@ export function Header() {
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-ink/60">Mar–Ven 09:00–19:00 · Sab 09:00–13:00</span>
+            <span className="text-ink/60">Lun–Ven 09:00–18:00 · Sab 09:00–15:00</span>
             <div className="flex items-center gap-2">
               <a
-                href="https://www.instagram.com/flowbeautyestetica/"
+                href="https://www.instagram.com/anita_santorsola_pinerolo/"
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full border border-ink/10 p-1.5 text-ink/60 hover:text-ink"
@@ -63,7 +64,7 @@ export function Header() {
                 IG
               </a>
               <a
-                href="https://www.facebook.com/flowbeautyestetica/"
+                href="https://www.facebook.com/beautyenailspoint/?locale=it_IT"
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full border border-ink/10 p-1.5 text-ink/60 hover:text-ink"
@@ -80,27 +81,27 @@ export function Header() {
           isCompact ? "py-3" : "py-5"
         }`}
       >
-        <div className="flex items-center gap-3">
+        <Link href="/#top" className="flex items-center gap-3">
           <div
             className={`overflow-hidden rounded-full bg-nude-100 ring-1 ring-ink/10 transition-all duration-300 ${
               isCompact ? "h-10 w-10" : "h-12 w-12"
             }`}
           >
             <Image
-              src="/logo-flow.png"
-              alt="Flow Beauty Estetica"
+              src="/logo.jpg"
+              alt="Estetica Anita Santorsola"
               width={isCompact ? 40 : 48}
               height={isCompact ? 40 : 48}
-              className="object-contain"
+              className="object-cover"
             />
           </div>
           <div>
             <p className={`font-display text-ink ${isCompact ? "text-lg" : "text-xl"} leading-tight`}>
-              Flow Beauty Estetica
+              Estetica Anita Santorsola
             </p>
             <p className="text-xs text-ink/70">Pinerolo</p>
           </div>
-        </div>
+        </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm text-ink/80">
           {navigation.map((item) => (
             <a key={item.href} href={item.href} className="hover:text-ink">

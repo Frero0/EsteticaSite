@@ -29,7 +29,8 @@ async function main() {
     { name: "Piedi", sortOrder: 3 },
     { name: "Ciglia & sopracciglia", sortOrder: 4 },
     { name: "Epilazione", sortOrder: 5 },
-    { name: "Trucco permanente", sortOrder: 6 }
+    { name: "Trucco permanente", sortOrder: 6 },
+    { name: "Laser", sortOrder: 7 }
   ];
 
   for (const cat of categories) {
@@ -250,6 +251,42 @@ async function main() {
       priceFrom: 50,
       priceTo: 500,
       isFeatured: true
+    },
+    // Laser
+    {
+      name: "Laser labbro superiore",
+      category: "Laser",
+      durationMin: 15,
+      priceType: PriceType.FIXED,
+      priceFrom: 21
+    },
+    {
+      name: "Laser mento",
+      category: "Laser",
+      durationMin: 15,
+      priceType: PriceType.FIXED,
+      priceFrom: 21
+    },
+    {
+      name: "Laser ascelle",
+      category: "Laser",
+      durationMin: 15,
+      priceType: PriceType.FIXED,
+      priceFrom: 39
+    },
+    {
+      name: "Laser inguine completo",
+      category: "Laser",
+      durationMin: 30,
+      priceType: PriceType.FIXED,
+      priceFrom: 97
+    },
+    {
+      name: "Laser corpo completo",
+      category: "Laser",
+      durationMin: 60,
+      priceType: PriceType.FIXED,
+      priceFrom: 200
     }
   ];
 
@@ -290,19 +327,19 @@ async function main() {
   }
 
   await prisma.staffMember.upsert({
-    where: { name: "Mara" },
+    where: { name: "Anita Santorsola" },
     update: { isActive: true },
-    create: { name: "Mara", isActive: true }
+    create: { name: "Anita Santorsola", isActive: true }
   });
 
   const week = [
     { dayOfWeek: 0, isClosed: true },
-    { dayOfWeek: 1, isClosed: true },
-    { dayOfWeek: 2, openTime: "09:00", closeTime: "19:00" },
-    { dayOfWeek: 3, openTime: "09:00", closeTime: "19:00" },
-    { dayOfWeek: 4, openTime: "09:00", closeTime: "19:00" },
-    { dayOfWeek: 5, openTime: "09:00", closeTime: "19:00" },
-    { dayOfWeek: 6, openTime: "09:00", closeTime: "13:00" }
+    { dayOfWeek: 1, openTime: "09:00", closeTime: "18:00" },
+    { dayOfWeek: 2, openTime: "09:00", closeTime: "18:00" },
+    { dayOfWeek: 3, openTime: "09:00", closeTime: "18:00" },
+    { dayOfWeek: 4, openTime: "09:00", closeTime: "18:00" },
+    { dayOfWeek: 5, openTime: "09:00", closeTime: "18:00" },
+    { dayOfWeek: 6, openTime: "09:00", closeTime: "15:00" }
   ];
 
   for (const day of week) {

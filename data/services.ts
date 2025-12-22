@@ -279,6 +279,54 @@ export const categories: Category[] = [
         featured: true
       }
     ]
+  },
+  {
+    id: "laser",
+    name: "Laser",
+    description: "Epilazione laser mirata per risultati duraturi e pelle uniforme.",
+    services: [
+      {
+        id: "laser-labbro-superiore",
+        name: "Labbro Superiore",
+        price: "€21",
+        duration: "15m",
+        description: "Trattamento laser delicato per una pelle liscia e uniforme.",
+        category: "Laser",
+        featured: true
+      },
+      {
+        id: "laser-mento",
+        name: "Mento",
+        price: "€21",
+        duration: "15m",
+        description: "Epilazione laser precisa per la zona del mento.",
+        category: "Laser"
+      },
+      {
+        id: "laser-ascelle",
+        name: "Ascelle",
+        price: "€39",
+        duration: "15m",
+        description: "Epilazione laser rapida e confortevole.",
+        category: "Laser"
+      },
+      {
+        id: "laser-inguine-completo",
+        name: "Inguine Completo",
+        price: "€97",
+        duration: "30m",
+        description: "Trattamento laser completo per una pelle levigata.",
+        category: "Laser"
+      },
+      {
+        id: "laser-corpo-completo",
+        name: "Corpo Completo",
+        price: "€200",
+        duration: "1h",
+        description: "Percorso laser su tutto il corpo con protocollo dedicato.",
+        category: "Laser"
+      }
+    ]
   }
 ];
 

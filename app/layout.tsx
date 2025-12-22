@@ -16,9 +16,9 @@ const display = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Flow Beauty Estetica | Centro estetico a Pinerolo",
+  title: "Estetica Anita Santorsola | Centro estetico a Pinerolo",
   description:
-    "Flow Beauty Estetica: trattamenti viso, unghie, laminazione ed epilazione a Pinerolo. Prenota online in pochi click."
+    "Estetica Anita Santorsola: laser, trattamenti estetici e benessere a Pinerolo. Prenota online in pochi click."
 };
 
 export default function RootLayout({

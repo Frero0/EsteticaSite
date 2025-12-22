@@ -1,19 +1,19 @@
 export const siteInfo = {
-  name: "Flow Beauty Estetica",
-  address: "Via Stefano Cambiano 11, 10064 Pinerolo (TO)",
-  phone: "346 406 5838",
-  rating: "5,0",
-  reviewsCount: 32,
-  whatsapp: "3464065838",
-  email: "info@flowbeauty.it"
+  name: "Estetica Anita Santorsola",
+  address: "Via Michele Buniva, 29, 10064 Pinerolo (TO)",
+  phone: "346 803 4472",
+  rating: "4,8",
+  reviewsCount: 0,
+  whatsapp: "3468034472",
+  email: "anna.santorsola66@gmail.com"
 };
 
 export const openingHours = [
-  { day: "Martedì", hours: "09:00–19:00" },
-  { day: "Mercoledì", hours: "09:00–19:00" },
-  { day: "Giovedì", hours: "09:00–19:00" },
-  { day: "Venerdì", hours: "09:00–19:00" },
-  { day: "Sabato", hours: "09:00–13:00" },
-  { day: "Domenica", hours: "Chiuso" },
-  { day: "Lunedì", hours: "Chiuso" }
+  { day: "Lunedì", hours: "09:00–18:00" },
+  { day: "Martedì", hours: "09:00–18:00" },
+  { day: "Mercoledì", hours: "09:00–18:00" },
+  { day: "Giovedì", hours: "09:00–18:00" },
+  { day: "Venerdì", hours: "09:00–18:00" },
+  { day: "Sabato", hours: "09:00–15:00" },
+  { day: "Domenica", hours: "Chiuso" }
 ];
