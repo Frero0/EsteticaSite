@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { siteInfo } from "@/data/site";
 
 const navigation = [
@@ -16,6 +16,9 @@ const navigation = [
 export function Header() {
   const [showTopBar, setShowTopBar] = useState(true);
   const [isCompact, setIsCompact] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,6 +30,34 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const panel = menuPanelRef.current;
+    const focusables = panel?.querySelectorAll<HTMLElement>("a, button");
+    focusables?.[0]?.focus();
+
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !focusables?.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isMenuOpen]);
 
   return (
     <header
@@ -122,8 +153,58 @@ export function Header() {
           >
             Prenota ora
           </a>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={isMenuOpen ? "Chiudi menu" : "Apri menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink/70 shadow-soft hover:border-ink/30 md:hidden"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
         </div>
       </div>
+      {isMenuOpen && (
+        <>
+          <button
+            type="button"
+            aria-label="Chiudi menu"
+            className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
+          <div className="fixed left-0 right-0 top-[64px] z-50 px-4 md:hidden">
+            <div
+              id="mobile-menu"
+              ref={menuPanelRef}
+              role="dialog"
+              aria-modal="true"
+              className="rounded-3xl border border-ink/10 bg-white/90 p-4 shadow-card ring-1 ring-ink/5 backdrop-blur"
+            >
+              <nav className="flex flex-col gap-2 text-sm text-ink/80">
+                {navigation.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-2xl px-3 py-2 hover:bg-nude-100"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </>
+      )}
     </header>
   );
 }
